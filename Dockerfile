@@ -1,7 +1,9 @@
 FROM node:lts-trixie-slim AS node
 FROM python:3.12-slim-trixie
 
-RUN rm -f /etc/apt/apt.conf.d/docker-clean \
+ARG DEBIAN_MIRROR=https://deb.debian.org
+RUN sed -Ei "s|^URIs: https?://deb[.]debian[.]org/|URIs: ${DEBIAN_MIRROR%/}/|" /etc/apt/sources.list.d/debian.sources \
+    && rm -f /etc/apt/apt.conf.d/docker-clean \
     && echo 'Acquire::Retries "5";' > /etc/apt/apt.conf.d/80-retries
 
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \

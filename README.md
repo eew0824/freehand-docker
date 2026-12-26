@@ -17,10 +17,16 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 在 `.env` 中填写 `DEEPSEEK_API_KEY`，可选填 `DEEPSEEK_MODEL`（默认 `deepseek-flash`）。
 
-构建镜像，构建时会自动启动无头 Chromium 验证环境。
+构建镜像时默认使用 Debian 官方 HTTPS 源，并自动启动无头 Chromium 验证环境。
 
 ```powershell
 docker compose build
+```
+
+如果下载较慢，可改用[清华镜像源](https://mirrors.tuna.tsinghua.edu.cn/help/debian/)。`DEBIAN_MIRROR` 填写同时提供 `/debian` 和 `/debian-security` 的镜像站根地址。
+
+```powershell
+docker compose build --build-arg DEBIAN_MIRROR=https://mirrors.tuna.tsinghua.edu.cn
 ```
 
 开启新会话
