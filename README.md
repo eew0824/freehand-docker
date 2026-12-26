@@ -1,4 +1,6 @@
-# ![FreeHand Docker](docs/banner.svg)
+![FreeHand Docker](docs/banner.svg)
+
+# FreeHand Docker
 
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2463ad?style=flat-square)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-356698?style=flat-square)
@@ -7,13 +9,11 @@
 
 用 Docker Compose 运行 [Microsoft FreeHand](https://github.com/microsoft/FreeHand)，支持 Web UI 和 CLI，默认接入 DeepSeek API。
 
-[快速开始](#quick-start) · [Web UI](#web) · [CLI](#cli) · [多项目](#workspaces) · [环境与更新](#environment)
+[快速开始](#快速开始) · [Web UI](#web-ui) · [CLI](#cli) · [多项目隔离](#多项目隔离) · [环境与更新](#环境与更新)
 
 ![同一项目的 CLI 与 Web 容器共用工作区、会话和导出目录](docs/architecture.svg)
 
-<a name="quick-start"></a>
-
-## ![Quick Start](docs/sections/quick-start.svg)
+## ![](docs/sections/quick-start.svg)快速开始
 
 启动 Docker Desktop，在仓库目录用 PowerShell 创建配置文件。
 
@@ -27,9 +27,7 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 docker compose build
 ```
 
-<a name="web"></a>
-
-## ![Web UI](docs/sections/web.svg)
+## ![](docs/sections/web.svg)Web UI
 
 前台启动，按 `Ctrl+C` 停止。
 
@@ -64,9 +62,7 @@ docker compose stop web
 
 </details>
 
-<a name="cli"></a>
-
-## ![CLI](docs/sections/cli.svg)
+## ![](docs/sections/cli.svg)CLI
 
 开启新会话
 
@@ -86,9 +82,7 @@ docker compose run --rm freehand -c
 docker compose run --rm freehand --resume
 ```
 
-<a name="workspaces"></a>
-
-## ![Workspaces](docs/sections/workspaces.svg)
+## ![](docs/sections/workspaces.svg)多项目隔离
 
 各项目共用镜像和 API Key，源码、会话和导出目录彼此独立。
 
@@ -149,9 +143,7 @@ docker compose -p demo-2 up web
 
 </details>
 
-<a name="environment"></a>
-
-## ![Environment](docs/sections/environment.svg)
+## ![](docs/sections/environment.svg)环境与更新
 
 ![Python、Node.js、Playwright、Git 和 Bash](docs/environment.svg)
 
