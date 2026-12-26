@@ -2,6 +2,8 @@
 
 # FreeHand Docker
 
+**简体中文** · [English](README.en.md)
+
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2463ad?style=flat-square)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-356698?style=flat-square)
 ![Node.js LTS](https://img.shields.io/badge/Node.js-LTS-33734b?style=flat-square)
