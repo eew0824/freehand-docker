@@ -27,10 +27,14 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
     playwright install-deps chromium
 
-RUN playwright install --only-shell chromium \
+ARG TARGETARCH
+RUN --mount=type=cache,id=freehand-playwright-${TARGETARCH},target=/root/.cache/ms-playwright,sharing=locked \
+    PLAYWRIGHT_BROWSERS_PATH=/root/.cache/ms-playwright playwright install --only-shell chromium \
+    && cp -a /root/.cache/ms-playwright/. "$PLAYWRIGHT_BROWSERS_PATH/" \
     && node -e "require('playwright').chromium.launch().then(browser => browser.close())"
 
-RUN pip install --no-cache-dir git+https://github.com/microsoft/FreeHand.git
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install git+https://github.com/microsoft/FreeHand.git
 
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
