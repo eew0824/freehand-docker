@@ -1,15 +1,21 @@
+x-freehand: &freehand
+  image: ${COMPOSE_PROJECT_NAME}-freehand
+  pull_policy: never
+  environment:
+    DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:?Set DEEPSEEK_API_KEY in .env}
+    DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-flash}
+  volumes:
+    - freehand-work:/work
+    - freehand-home:/freehand-home
+    - ./exports:/exports
+    - ./AGENTS.md:/freehand-home/AGENTS.md:ro
+
 services:
   freehand:
+    <<: *freehand
     build: .
     stdin_open: true
     tty: true
-    environment:
-      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:?Set DEEPSEEK_API_KEY in .env}
-    volumes:
-      - freehand-work:/work
-      - freehand-home:/freehand-home
-      - ./exports:/exports
-      - ./AGENTS.md:/freehand-home/AGENTS.md:ro
     entrypoint:
       - freehand
       - --provider
@@ -20,6 +26,14 @@ services:
       - ${DEEPSEEK_MODEL:-deepseek-flash}
       - --api-key-env
       - DEEPSEEK_API_KEY
+
+  web:
+    <<: *freehand
+    init: true
+    entrypoint: ["bash", "/usr/local/bin/freehand-web"]
+    ports:
+      - "127.0.0.1:8787:8788"
+    stop_grace_period: 30s
 
 volumes:
   freehand-work:

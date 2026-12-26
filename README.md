@@ -21,19 +21,19 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 在 `.env` 中填写 `DEEPSEEK_API_KEY`。`DEEPSEEK_MODEL` 默认为 `deepseek-flash`。
 
-首次构建
+首次使用或从纯 CLI 版升级时，构建一次共用镜像。
 
 ```powershell
 docker compose build
 ```
+
+## CLI
 
 开启新会话
 
 ```powershell
 docker compose run --rm freehand
 ```
-
-## 常用命令
 
 继续最近会话
 
@@ -46,6 +46,30 @@ docker compose run --rm freehand -c
 ```powershell
 docker compose run --rm freehand --resume
 ```
+
+## Web
+
+后台启动，仅限本机访问。
+
+```powershell
+docker compose up -d web
+```
+
+在浏览器打开日志中最新的 `http://127.0.0.1:8787/?token=…` 链接。请勿分享链接或日志。
+
+```powershell
+docker compose logs web | Select-String 'token=' | Select-Object -Last 1
+```
+
+首次启动时，Web 使用 `.env` 初始化 DeepSeek，已有模型设置优先。之后可在 Web 设置中切换模型。
+
+停止 Web 服务
+
+```powershell
+docker compose stop web
+```
+
+## 镜像管理
 
 更新 FreeHand
 
@@ -70,16 +94,15 @@ docker compose build --build-arg DEBIAN_MIRROR=https://mirrors.tuna.tsinghua.edu
 
 ```mermaid
 flowchart LR
-    API["DeepSeek API"] <--> CLI
-    subgraph Container["Linux 容器"]
-        CLI["FreeHand CLI"] --> Shell["Bash"]
-    end
-    CLI --> Home[("/freehand-home · 会话与配置")]
-    Shell --> Work[("/work · 源码与依赖")]
-    Shell -->|导出| Files["宿主机 ./exports"]
+    Terminal["终端"] --> CLI["CLI 容器"]
+    Browser["本机浏览器"] -->|8787| Web["Web 容器"]
+    CLI & Web <--> API["DeepSeek API"]
+    CLI & Web --> Work[("/work · 源码与依赖")]
+    CLI & Web --> Home[("/freehand-home · 会话与配置")]
+    CLI & Web -->|导出| Files["宿主机 ./exports"]
 ```
 
-`--rm` 在退出时删除容器，两个数据卷保留源码和会话。按 [AGENTS.md](AGENTS.md) 约定，成果导出到宿主机的 `./exports/<项目名>/`。
+CLI 和 Web 共享工作区和会话，避免同时编辑同一文件或操作同一会话。按 [AGENTS.md](AGENTS.md) 约定，成果导出到宿主机的 `./exports/<项目名>/`。
 
 ## 预装环境
 

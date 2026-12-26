@@ -32,6 +32,13 @@ RUN playwright install --only-shell chromium \
 
 RUN pip install --no-cache-dir git+https://github.com/microsoft/FreeHand.git
 
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+    apt-get update && apt-get install -y --no-install-recommends socat
+
+COPY scripts/web.sh /usr/local/bin/freehand-web
+RUN sed -i 's/\r$//' /usr/local/bin/freehand-web
+
 ENV FREEHAND_HOME=/freehand-home
 WORKDIR /work
 ENTRYPOINT ["freehand"]
