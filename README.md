@@ -1,14 +1,30 @@
 # FreeHand
 
-启动 Docker Desktop，在本目录打开 PowerShell。首次使用前，在 `.env` 中填写 `DEEPSEEK_API_KEY`。
+通过 Docker Compose 运行 FreeHand CLI，默认使用 DeepSeek API。
 
-## 常用命令
+## 预装环境
 
-首次构建镜像
+- Python 3.12、pip、Node.js LTS、npm、npx
+- Bash、Git、curl、ripgrep、xz-utils、unzip
+- ca-certificates、libatomic1、libstdc++6
+
+## 首次使用
+
+启动 Docker Desktop，在本目录打开 PowerShell，创建配置文件（保留已有配置）。
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+在 `.env` 中填写 `DEEPSEEK_API_KEY`，可选填 `DEEPSEEK_MODEL`（默认 `deepseek-flash`）。
+
+构建镜像，完成后运行下方的「开启新会话」命令。
 
 ```powershell
 docker compose build
 ```
+
+## 常用命令
 
 开启新会话
 
