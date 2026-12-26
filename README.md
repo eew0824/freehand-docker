@@ -7,6 +7,10 @@
 
 用 Docker Compose 运行 [Microsoft FreeHand](https://github.com/microsoft/FreeHand)，默认接入 DeepSeek API。
 
+> 本项目是 Microsoft FreeHand 的第三方 Docker 运行环境，与 Microsoft 无官方关联。
+>
+> 容器可访问网络、API Key 和挂载的导出目录，请勿提供不必要的敏感信息。
+
 ## 快速开始
 
 启动 Docker Desktop，在项目目录用 PowerShell 创建配置文件。
