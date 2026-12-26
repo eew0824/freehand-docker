@@ -3,7 +3,7 @@
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2463ad?style=flat-square)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-356698?style=flat-square)
 ![Node.js LTS](https://img.shields.io/badge/Node.js-LTS-33734b?style=flat-square)
-![Playwright Chromium](https://img.shields.io/badge/Playwright-Chromium-14756b?style=flat-square)
+![Playwright Headless Shell](https://img.shields.io/badge/Playwright-Headless%20Shell-14756b?style=flat-square)
 
 用 Docker Compose 运行 [Microsoft FreeHand](https://github.com/microsoft/FreeHand)，默认接入 DeepSeek API。
 
@@ -84,5 +84,5 @@ flowchart LR
 ## 预装环境
 
 - Python 3.12、pip、Node.js LTS、npm、npx
-- Playwright（Node.js）、Chromium 及运行依赖
+- Playwright（Node.js）、Chromium Headless Shell 及运行依赖
 - Bash、Git、curl、ripgrep、xz-utils、unzip

@@ -27,7 +27,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
     playwright install-deps chromium
 
-RUN playwright install chromium \
+RUN playwright install --only-shell chromium \
     && node -e "require('playwright').chromium.launch().then(browser => browser.close())"
 
 RUN pip install --no-cache-dir git+https://github.com/microsoft/FreeHand.git
