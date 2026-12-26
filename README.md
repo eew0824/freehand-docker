@@ -21,7 +21,7 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 在 `.env` 中填写 `DEEPSEEK_API_KEY`。`DEEPSEEK_MODEL` 默认为 `deepseek-flash`。
 
-首次使用或从纯 CLI 版升级时，构建一次共用镜像。
+首次使用或升级时，构建一次共用镜像。
 
 ```powershell
 docker compose build
@@ -82,6 +82,40 @@ docker compose stop web
 
 </details>
 
+## 多项目
+
+用 `-p` 指定项目名。每个项目独享工作区、会话和导出目录，共用镜像和 API Key。不加 `-p` 时默认使用当前目录名。
+
+创建或打开项目
+
+```powershell
+docker compose -p snake-game run --rm freehand
+```
+
+继续该项目的最近会话
+
+```powershell
+docker compose -p snake-game run --rm freehand -c
+```
+
+用 Web 打开同一项目
+
+```powershell
+docker compose -p snake-game up web
+```
+
+并行运行另一个 Web 时，在新的 PowerShell 窗口指定空闲端口（默认 `8787`，内部转发保留 `8788`）。
+
+```powershell
+$env:WEB_PORT = "8790"
+```
+
+```powershell
+docker compose -p todo-app up web
+```
+
+查看日志或停止服务时也要带上相同的 `-p 项目名`。
+
 ## 镜像管理
 
 更新 FreeHand
@@ -107,7 +141,9 @@ docker compose build --build-arg DEBIAN_MIRROR=https://mirrors.tuna.tsinghua.edu
 
 ![终端和本机浏览器分别连接 CLI 与 Web 容器，共用 DeepSeek API、工作区、会话和导出目录](docs/architecture.svg)
 
-CLI 和 Web 共享工作区和会话，避免同时编辑同一文件或操作同一会话。按 [AGENTS.md](AGENTS.md) 约定，成果导出到宿主机的 `./exports/<项目名>/`。
+同一项目的 CLI 和 Web 共享工作区和会话，避免同时操作同一会话。按 [AGENTS.md](AGENTS.md) 约定，容器内的 `/exports/` 对应宿主机的 `./exports/<项目名>/`。
+
+从旧版升级时，先退出旧容器，再重新启动。沿用原项目名可继续使用原数据卷。旧导出文件留在原处，选择新项目名时请避开已有的导出目录。
 
 ## 预装环境
 

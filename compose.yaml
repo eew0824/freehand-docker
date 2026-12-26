@@ -1,5 +1,5 @@
 x-freehand: &freehand
-  image: ${COMPOSE_PROJECT_NAME}-freehand
+  image: freehand-docker:local
   pull_policy: never
   environment:
     DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:?Set DEEPSEEK_API_KEY in .env}
@@ -7,7 +7,7 @@ x-freehand: &freehand
   volumes:
     - freehand-work:/work
     - freehand-home:/freehand-home
-    - ./exports:/exports
+    - ./exports/${COMPOSE_PROJECT_NAME}:/exports
     - ./AGENTS.md:/freehand-home/AGENTS.md:ro
 
 services:
@@ -31,8 +31,9 @@ services:
     <<: *freehand
     init: true
     entrypoint: ["bash", "/usr/local/bin/freehand-web"]
+    command: ["${WEB_PORT:-8787}"]
     ports:
-      - "127.0.0.1:8787:8788"
+      - "127.0.0.1:${WEB_PORT:-8787}:8788"
     stop_grace_period: 30s
 
 volumes:
