@@ -49,25 +49,38 @@ docker compose run --rm freehand --resume
 
 ## Web
 
-后台启动，仅限本机访问。
+前台启动，按 `Ctrl+C` 停止。
+
+```powershell
+docker compose up web
+```
+
+在本机浏览器打开终端输出的**完整链接** `http://127.0.0.1:8787/?token=…`。重启后请使用新链接，切勿分享令牌或日志。
+
+首次启动时，Web 使用 `.env` 初始化 DeepSeek，已有模型设置优先。
+
+<details>
+<summary>后台运行</summary>
+
+后台启动
 
 ```powershell
 docker compose up -d web
 ```
 
-在浏览器打开日志中最新的 `http://127.0.0.1:8787/?token=…` 链接。请勿分享链接或日志。
+查看最新访问链接
 
 ```powershell
 docker compose logs web | Select-String 'token=' | Select-Object -Last 1
 ```
-
-首次启动时，Web 使用 `.env` 初始化 DeepSeek，已有模型设置优先。之后可在 Web 设置中切换模型。
 
 停止 Web 服务
 
 ```powershell
 docker compose stop web
 ```
+
+</details>
 
 ## 镜像管理
 
@@ -92,15 +105,7 @@ docker compose build --build-arg DEBIAN_MIRROR=https://mirrors.tuna.tsinghua.edu
 
 ## 工作区与导出
 
-```mermaid
-flowchart LR
-    Terminal["终端"] --> CLI["CLI 容器"]
-    Browser["本机浏览器"] -->|8787| Web["Web 容器"]
-    CLI & Web <--> API["DeepSeek API"]
-    CLI & Web --> Work[("/work · 源码与依赖")]
-    CLI & Web --> Home[("/freehand-home · 会话与配置")]
-    CLI & Web -->|导出| Files["宿主机 ./exports"]
-```
+![终端和本机浏览器分别连接 CLI 与 Web 容器，共用 DeepSeek API、工作区、会话和导出目录](docs/architecture.svg)
 
 CLI 和 Web 共享工作区和会话，避免同时编辑同一文件或操作同一会话。按 [AGENTS.md](AGENTS.md) 约定，成果导出到宿主机的 `./exports/<项目名>/`。
 
