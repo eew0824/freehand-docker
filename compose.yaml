@@ -1,6 +1,10 @@
 x-freehand: &freehand
   image: freehand-docker:local
   pull_policy: never
+  cpus: 4.0
+  mem_limit: 4g
+  memswap_limit: 4g
+  pids_limit: 512
   environment:
     DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:?Set DEEPSEEK_API_KEY in .env}
     DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-flash}

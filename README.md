@@ -149,6 +149,8 @@ docker compose -p demo-2 up web
 
 预装 Python 3.12（pip）、Node.js LTS（npm、npx）、Playwright（Chromium Headless Shell）、Git、Bash、curl、ripgrep、xz-utils 和 unzip。
 
+每个 CLI 或 Web 容器最多使用 4 核 CPU 和 4 GiB 内存，禁用额外交换空间，进程与线程合计上限为 512。
+
 <details>
 <summary>更新 FreeHand</summary>
 
