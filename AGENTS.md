@@ -1,0 +1,2 @@
+- Develop, build, and test in /work.
+- Export final deliverables to /exports/<project-name>/.

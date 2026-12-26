@@ -1,0 +1,26 @@
+services:
+  freehand:
+    build: .
+    stdin_open: true
+    tty: true
+    environment:
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:?Set DEEPSEEK_API_KEY in .env}
+    volumes:
+      - freehand-work:/work
+      - freehand-home:/freehand-home
+      - ./exports:/exports
+      - ./AGENTS.md:/freehand-home/AGENTS.md:ro
+    entrypoint:
+      - freehand
+      - --provider
+      - openai-chat
+      - --api-base
+      - https://api.deepseek.com
+      - --model
+      - ${DEEPSEEK_MODEL:-deepseek-flash}
+      - --api-key-env
+      - DEEPSEEK_API_KEY
+
+volumes:
+  freehand-work:
+  freehand-home:
