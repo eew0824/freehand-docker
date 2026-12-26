@@ -5,9 +5,9 @@
 ![Node.js LTS](https://img.shields.io/badge/Node.js-LTS-33734b?style=flat-square)
 ![Playwright Headless Shell](https://img.shields.io/badge/Playwright-Headless%20Shell-14756b?style=flat-square)
 
-用 Docker Compose 运行 [Microsoft FreeHand](https://github.com/microsoft/FreeHand)，支持 CLI 和 Web，默认接入 DeepSeek API。
+用 Docker Compose 运行 [Microsoft FreeHand](https://github.com/microsoft/FreeHand)，支持 Web UI 和 CLI，默认接入 DeepSeek API。
 
-[快速开始](#quick-start) · [CLI](#cli) · [Web](#web) · [多项目](#workspaces) · [环境与更新](#environment)
+[快速开始](#quick-start) · [Web UI](#web) · [CLI](#cli) · [多项目](#workspaces) · [环境与更新](#environment)
 
 ![同一项目的 CLI 与 Web 容器共用工作区、会话和导出目录](docs/architecture.svg)
 
@@ -25,28 +25,6 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 ```powershell
 docker compose build
-```
-
-<a name="cli"></a>
-
-## ![CLI](docs/sections/cli.svg)
-
-开启新会话
-
-```powershell
-docker compose run --rm freehand
-```
-
-继续最近会话
-
-```powershell
-docker compose run --rm freehand -c
-```
-
-选择历史会话
-
-```powershell
-docker compose run --rm freehand --resume
 ```
 
 <a name="web"></a>
@@ -86,38 +64,62 @@ docker compose stop web
 
 </details>
 
-<a name="workspaces"></a>
+<a name="cli"></a>
 
-## ![Workspaces](docs/sections/workspaces.svg)
+## ![CLI](docs/sections/cli.svg)
 
-用 `-p` 按项目隔离源码、会话和导出目录。各项目共用镜像和 API Key。默认项目名取自仓库目录名。
-
-![一个镜像运行三个独立项目，各自导出到 exports 下的同名目录](docs/workspaces.svg)
-
-创建或打开独立项目
+开启新会话
 
 ```powershell
-docker compose -p snake-game run --rm freehand
+docker compose run --rm freehand
 ```
-
-按 [AGENTS.md](AGENTS.md) 约定，成果写入 `/exports/`，在本机的 `./exports/snake-game/` 查看。
-
-<details>
-<summary>继续项目或切换到 Web</summary>
 
 继续最近会话
 
 ```powershell
-docker compose -p snake-game run --rm freehand -c
+docker compose run --rm freehand -c
 ```
 
-用 Web 打开同一项目
+选择历史会话
 
 ```powershell
-docker compose -p snake-game up web
+docker compose run --rm freehand --resume
 ```
 
-同一项目的 CLI 和 Web 共享工作区和会话，避免同时操作同一会话。查看日志或停止服务时也要带上 `-p snake-game`。
+<a name="workspaces"></a>
+
+## ![Workspaces](docs/sections/workspaces.svg)
+
+各项目共用镜像和 API Key，源码、会话和导出目录彼此独立。
+
+![一个镜像运行三个独立项目，各自导出到 exports 下的同名目录](docs/workspaces.svg)
+
+用 Web 打开项目。`-p` 后填**自定义项目名**，这里以 `demo` 为例。省略 `-p` 时默认使用仓库目录名。
+
+```powershell
+docker compose -p demo up web
+```
+
+按 [AGENTS.md](AGENTS.md) 约定，成果写入 `/exports/`，在本机的 `./exports/demo/` 查看。
+
+查看日志或停止服务时也要带上 `-p demo`。
+
+<details>
+<summary>用 CLI 打开同一项目</summary>
+
+开启新会话
+
+```powershell
+docker compose -p demo run --rm freehand
+```
+
+继续最近会话
+
+```powershell
+docker compose -p demo run --rm freehand -c
+```
+
+同一项目的 Web 和 CLI 共享工作区和会话，避免同时操作同一会话。
 
 </details>
 
@@ -130,10 +132,10 @@ docker compose -p snake-game up web
 $env:WEB_PORT = "8790"
 ```
 
-启动第二个项目
+启动另一个项目 `demo-2`
 
 ```powershell
-docker compose -p todo-app up web
+docker compose -p demo-2 up web
 ```
 
 </details>
