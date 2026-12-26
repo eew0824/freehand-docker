@@ -5,6 +5,7 @@
 ## 预装环境
 
 - Python 3.12、pip、Node.js LTS、npm、npx
+- Playwright（Node.js）、Chromium 及浏览器运行依赖
 - Bash、Git、curl、ripgrep、xz-utils、unzip
 - ca-certificates、libatomic1、libstdc++6
 
@@ -18,11 +19,13 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 在 `.env` 中填写 `DEEPSEEK_API_KEY`，可选填 `DEEPSEEK_MODEL`（默认 `deepseek-flash`）。
 
-构建镜像，完成后运行下方的「开启新会话」命令。
+构建镜像时会启动一次无头 Chromium，验证 Playwright 可用。
 
 ```powershell
 docker compose build
 ```
+
+临时脚本可直接用 `require('playwright')`。项目自带的 Playwright 若版本不同，可能需要另装匹配的浏览器。
 
 ## 常用命令
 

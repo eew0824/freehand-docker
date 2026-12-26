@@ -12,6 +12,13 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
     && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
     && node --version && npm --version && npx --version
 
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+    NODE_PATH=/usr/local/lib/node_modules
+RUN npm install -g playwright \
+    && playwright install --with-deps chromium \
+    && node -e "require('playwright').chromium.launch().then(browser => browser.close())" \
+    && rm -rf /var/lib/apt/lists/* /root/.npm
+
 RUN pip install --no-cache-dir git+https://github.com/microsoft/FreeHand.git
 
 ENV FREEHAND_HOME=/freehand-home
